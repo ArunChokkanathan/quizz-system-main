@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+        .quiz-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #ccc;
+        }
+        .quiz-card.taken {
+            background-color: #e0e0e0;
+            color: #888;
+            pointer-events: none;
+            cursor: not-allowed;
+        }
+        .quiz-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .quiz-code {
+            color: #555;
+        }
+    </style>
+</head>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+        .quiz-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #ccc;
+        }
+        .quiz-card.taken {
+    background-color: #ccc;  /* greyed out */
+    pointer-events: none;    /* optional: prevent clicking */
+    opacity: 0.6;
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome, Student</h2>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        <h3>Available Quizzes</h3>
+        {% if quizzes_by_instructor %}
+    {% for instr_id, instr_info in quizzes_by_instructor.items() %}
+        <div class="instructor-header">
+            Instructor: {{ instr_info.email }} (ID: {{ instr_id }})
+        </div>
+        {% for quiz in instr_info.quizzes %}
+            <div class="quiz-card {% if quiz['id'] in taken_quiz_ids %}taken{% endif %}">
+                <span class="quiz-title">{{ quiz['title'] }}</span><br>
+                <span class="quiz-code">Code: {{ quiz['code'] }}</span><br>
+                <span>{{ question_counts[quiz['id']] }} questions</span><br>
+                {% if quiz['id'] in taken_quiz_ids %}
+                    <p style="font-style: italic;">
+                        Already taken |
+                        <a href="{{ url_for('my_quiz_result', quiz_id=quiz['id']) }}">View My Result</a>
+                    </p>
+                {% else %}
+                    <p style="font-style: italic;">
+                        <a href="{{ url_for('take_quiz', quiz_id=quiz['id']) }}" style="text-decoration: none; color: inherit;">
+                            Click to take this quiz
+                        </a>
+                    </p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% endfor %}
+{% else %}
+    <p>No quizzes available at the moment.</p>
+{% endif %}
+    </div>
+</body>
+</html>
+
+</html>

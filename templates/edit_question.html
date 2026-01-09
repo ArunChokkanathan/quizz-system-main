@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Question</title>
+    <script>
+        function toggleFields() {
+            var type = "{{ question.type }}";
+            // Show/hide fields
+            document.getElementById('mcqFields').style.display = (type === 'mcq') ? '' : 'none';
+            document.getElementById('fillupFields').style.display = (type === 'fillup') ? '' : 'none';
+            document.getElementById('tfFields').style.display = (type === 'truefalse') ? '' : 'none';
+        
+            // Enable/disable correct fields
+            document.querySelectorAll('#mcqFields input, #mcqFields select').forEach(function(el) {
+                el.disabled = (type !== 'mcq');
+            });
+            document.querySelectorAll('#fillupFields input, #fillupFields select').forEach(function(el) {
+                el.disabled = (type !== 'fillup');
+            });
+            document.querySelectorAll('#tfFields input, #tfFields select').forEach(function(el) {
+                el.disabled = (type !== 'truefalse');
+            });
+        }
+        window.onload = toggleFields;
+        </script>
+</head>
+<body>
+    <h2>Edit Question</h2>
+    <form method="POST" enctype="multipart/form-data">
+        Question: <input type="text" name="question" value="{{ question.question }}" required><br>
+
+        <!-- For MCQ and Fill Up -->
+<div id="mcqFields" style="display:none;">
+    A: <input type="text" name="option_a" value="{{ question.option_a }}"><br>
+    B: <input type="text" name="option_b" value="{{ question.option_b }}"><br>
+    C: <input type="text" name="option_c" value="{{ question.option_c }}"><br>
+    D: <input type="text" name="option_d" value="{{ question.option_d }}"><br>
+    Correct Answer: <input type="text" name="correct" value="{{ question.correct }}"><br>
+</div>
+<div id="fillupFields" style="display:none;">
+    Correct Answer: <input type="text" name="correct" value="{{ question.correct }}"><br>
+</div>
+<div id="tfFields" style="display:none;">
+    Correct Answer:
+    <select name="correct">
+        <option value="True" {% if question.correct == "True" %}selected{% endif %}>True</option>
+        <option value="False" {% if question.correct == "False" %}selected{% endif %}>False</option>
+    </select><br>
+</div>
+
+        Image: <input type="file" name="image"><br>
+        {% if question.image_path %}
+            <img src="{{ url_for('static', filename=question.image_path.split('static/')[-1]) }}" width="200"><br>
+        {% endif %}
+        <input type="submit" value="Update">
+        <a href="{{ url_for('view_questions', quiz_id=question.quiz_id) }}"><button type="button">Cancel</button></a>
+    </form>
+</body>
+</html>

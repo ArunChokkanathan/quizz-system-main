@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Quiz Result</title>
+    <style>
+        .correct { color: green; }
+        .wrong { color: red; }
+    </style>
+</head>
+<body>
+    <h2>Result for "{{ quiz_title }}"</h2>
+    {% if submission_date %}
+        <p><strong>Date of Attempt:</strong> {{ submission_date }}</p>
+        <p><strong>Score:</strong> {{ correct_count }} / {{ total_questions }}</p>
+        <h3>Your Answers:</h3>
+        <ul>
+        {% for ans in answers %}
+            <li>
+                <strong>{{ ans.question }}</strong><br>
+                Your answer: <span class="{{ 'correct' if ans.is_correct else 'wrong' }}">{{ ans.your_answer }}</span>
+                {% if not ans.is_correct %}
+                    (Correct: {{ ans.correct_answer }})
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>You have not attempted this quiz yet.</p>
+    {% endif %}
+    <a href="{{ url_for('student_dashboard') }}">⬅ Back to Dashboard</a>
+</body>
+</html>

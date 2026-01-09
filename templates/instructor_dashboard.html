@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Instructor Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #e6f2ff; padding: 20px; }
+        .container { background: white; padding: 20px; border-radius: 8px; max-width: 600px; margin: auto; }
+        .quiz { margin-bottom: 10px; }
+        a { text-decoration: none; color: blue; margin-right: 10px; }
+        h2 { text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome, Instructor</h2>
+        <a href="/create_quiz">Create New Quiz</a> | 
+        <a href="{{ url_for('logout') }}">Logout</a>
+        <hr>
+        <h3>Your Quizzes</h3>
+        <p>Total Quizzes Found: {{ quizzes|length }}</p>
+
+       <table border="1" cellpadding="8" cellspacing="0" style="width:100%; text-align:center;">
+        <table border="1" cellpadding="8" cellspacing="0" style="width:100%; text-align:center;">
+            
+            <tbody>
+                {% for quiz in quizzes %}
+                <div class="quiz" style="margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 8px;">
+                    <strong>{{ quiz.title }}</strong> (Code: {{ quiz.code }})<br>
+                    <span><strong>{{ question_counts[quiz.id] }}</strong> questions in this quiz</span><br>
+                    <div style="margin: 10px 0; padding: 8px; background: #f7f7f7; border-radius: 5px;">
+                        <span style="display:inline-block; min-width:120px;">
+                            <strong>Attended:</strong> {{ student_counts[quiz.id] }}
+                        </span>
+                        <span style="border-left:1px solid #ccc; margin:0 8px; height:20px; display:inline-block;"></span>
+                        <span style="display:inline-block; min-width:120px;">
+                            <strong>Finished:</strong> {{ finished_counts[quiz.id] }}
+                        </span>
+                        <span style="border-left:1px solid #ccc; margin:0 8px; height:20px; display:inline-block;"></span>
+                        <span style="display:inline-block; min-width:120px;">
+                            <strong>Not Submitted:</strong> {{ not_submitted_counts[quiz.id] }}
+                        </span>
+                    </div>
+                    <a href="/edit_quiz/{{ quiz.id }}">Edit</a>
+                    <a href="/delete_quiz/{{ quiz.id }}" onclick="return confirm('Are you sure you want to delete this quiz and all its questions?')">Delete</a>
+                    <a href="/view_results/{{ quiz.id }}">View Results</a>
+                    <a href="/add_question/{{ quiz.id }}">Add Questions</a>
+                    <a href="/view_questions/{{ quiz.id }}">View Questions</a>
+                </div>
+            {% endfor %}
+            </tbody>
+        </table>
+</table>
+    </div>
+</body>
+</html>
+
+<!-- templates/instructor_dashboard.html -->
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Instructor Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #e6f2ff; padding: 20px; }
+        .container { background: white; padding: 20px; border-radius: 8px; max-width: 900px; margin: auto; }
+        a { text-decoration: none; color: blue; margin-right: 10px; }
+        h2 { text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome, Instructor</h2>
+        <a href="/create_quiz">Create New Quiz</a> | 
+        <a href="{{ url_for('logout') }}">Logout</a>
+        <hr>
+        <h3>Your Quizzes</h3>
+        <p>Total Quizzes Found: {{ quizzes|length }}</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Quiz Title</th>
+                    <th>No. of Questions</th>
+                    <th>Students Participated</th>
+                    <th>Students Submitted</th>
+                    <th>Students Not Submitted</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quiz in quizzes %}
+                <tr>
+                    <td>
+                        <strong>{{ quiz.title }}</strong><br>
+                        <small>(Code: {{ quiz.code }})</small>
+                    </td>
+                    <td>{{ question_counts[quiz.id] }}</td>
+                    <td>{{ student_counts[quiz.id] }}</td>
+                    <td>{{ finished_counts[quiz.id] }}</td>
+                    <td>{{ not_submitted_counts[quiz.id] }}</td>
+                    <td>
+                        <a href="/edit_quiz/{{ quiz.id }}">Edit</a>
+                        <a href="/delete_quiz/{{ quiz.id }}" onclick="return confirm('Are you sure you want to delete this quiz and all its questions?')">Delete</a>
+                        <a href="/view_results/{{ quiz.id }}">Results</a>
+                        <a href="/add_question/{{ quiz.id }}">Add Qs</a>
+                        <a href="/view_questions/{{ quiz.id }}">View Qs</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+ -->

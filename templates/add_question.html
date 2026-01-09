@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Question</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; padding: 20px; }
+        form { background: white; padding: 20px; border-radius: 8px; width: 500px; margin: auto; }
+    </style>
+</head>
+<body>
+    <h2>Add Question</h2>
+    <form method="post" enctype="multipart/form-data">
+        <label>Question Type:</label>
+        <select name="type" id="questionType" onchange="toggleFields()">
+            <option value="mcq">MCQ</option>
+            <option value="fillup">Fill Ups</option>
+            <option value="truefalse">True/False</option>
+        </select><br><br>
+
+        Question: <input type="text" name="question" required><br><br>
+
+        <div id="mcqFields">
+            Option A: <input type="text" name="a"><br>
+            Option B: <input type="text" name="b"><br>
+            Option C: <input type="text" name="c"><br>
+            Option D: <input type="text" name="d"><br>
+            Correct Option: <input type="text" name="correct"><br>
+        </div>
+
+        <div id="fillupFields" style="display:none;">
+            Correct Answer: <input type="text" name="correct_fillup"><br>
+        </div>
+
+        <div id="tfFields" style="display:none;">
+            Correct Answer:
+            <select name="correct_tf">
+                <option value="True">True</option>
+                <option value="False">False</option>
+            </select><br>
+        </div>
+
+        Image (optional): <input type="file" name="image"><br><br>
+        <input type="submit" value="Add Question">
+        <a href="{{ url_for('instructor_dashboard') }}">⬅ Back to Dashboard</a>
+    </form>
+
+    <script>
+    function toggleFields() {
+        var type = document.getElementById('questionType').value;
+        document.getElementById('mcqFields').style.display = (type === 'mcq') ? '' : 'none';
+        document.getElementById('fillupFields').style.display = (type === 'fillup') ? '' : 'none';
+        document.getElementById('tfFields').style.display = (type === 'truefalse') ? '' : 'none';
+    }
+    // Initialize on page load
+    window.onload = toggleFields;
+    </script>
+</body>
+</html>

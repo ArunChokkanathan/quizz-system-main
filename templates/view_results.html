@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Quiz Results</title>
+</head>
+<body>
+<h1>Quiz Results</h1>
+<table border="1" cellpadding="8" cellspacing="0" style="width:80%; text-align:center;">
+    <thead>
+        <tr>
+            <th>Quiz Title</th>
+            <th>Student Email</th>
+            <th>No. of Correct Answers (Latest Attempt)</th>
+            <th>No. of Times Attended</th>
+            <th>Date of Latest Attempt</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in student_results %}
+        <tr>
+            <td>{{ row.quiz_title }}</td>
+            <td>{{ row.student_email }}</td>
+            <td>{{ row.correct_count }}</td>
+            <td>{{ row.attempts }}</td>
+            <td>{{ row.latest_date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{{ url_for('instructor_dashboard') }}">⬅ Back to Dashboard</a>
+</body>
+</html>

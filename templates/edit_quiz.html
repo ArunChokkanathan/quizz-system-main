@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Quiz</title>
+    <style>
+        body { font-family: Arial; background-color: #f2f2f2; padding: 20px; }
+        .container { background: white; padding: 20px; border-radius: 8px; max-width: 500px; margin: auto; }
+        input[type="text"], button {
+            padding: 10px; width: 100%; margin-top: 10px;
+            border-radius: 5px; border: 1px solid #ccc;
+        }
+        button { background-color: #4CAF50; color: white; border: none; }
+        h2 { text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Edit Quiz</h2>
+        <form method="POST">
+            <label>Quiz Title:</label>
+            <input type="text" name="title" value="{{ quiz.title }}" required>
+
+            <label>Quiz Code:</label>
+            <input type="text" name="code" value="{{ quiz.code }}" required>
+
+            <button type="submit">Save Changes</button>
+        </form>
+        <br>
+        <a href="{{ url_for('instructor_dashboard') }}">⬅ Back to Dashboard</a>
+    </div>
+</body>
+</html>

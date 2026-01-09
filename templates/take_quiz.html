@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Take Quiz - {{ quiz_title }}</title>
+    <style>
+        body { font-family: Arial; background: #f8f9fa; padding: 20px; }
+        .container { background: white; padding: 20px; border-radius: 8px; max-width: 800px; margin: auto; }
+        .question { margin-bottom: 20px; }
+        img { max-width: 200px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Take Quiz: "{{ quiz_title }}"</h2>
+        <form method="POST" action="{{ url_for('take_quiz', quiz_id=quiz_id) }}">
+            {% for q in questions %}
+            <div class="quiz-card {% if quiz_id in taken_quiz_ids %}taken{% endif %}">
+                <strong>Q{{ loop.index }}: {{ q.question }}</strong><br>
+                {% if q.image_path %}
+                    <img src="{{ url_for('static', filename=q.image_path) }}">
+                {% endif %}
+                <div>
+                    {% if q.type == 'mcq' %}
+                        <label><input type="radio" name="q{{ q.id }}" value="A"> A. {{ q.option_a }}</label><br>
+                        <label><input type="radio" name="q{{ q.id }}" value="B"> B. {{ q.option_b }}</label><br>
+                        <label><input type="radio" name="q{{ q.id }}" value="C"> C. {{ q.option_c }}</label><br>
+                        <label><input type="radio" name="q{{ q.id }}" value="D"> D. {{ q.option_d }}</label>
+                    {% elif q.type == 'fillup' %}
+                        <input type="text" name="q{{ q.id }}" placeholder="Your answer">
+                    {% elif q.type == 'truefalse' %}
+                        <label><input type="radio" name="q{{ q.id }}" value="True"> True</label>
+                        <label><input type="radio" name="q{{ q.id }}" value="False"> False</label>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            <button type="submit">Submit Quiz</button>
+        </form>
+    </div>
+    <a href="{{ url_for('student_dashboard') }}">⬅ Back to Dashboard</a>
+</body>
+</html>
